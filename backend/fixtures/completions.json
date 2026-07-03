@@ -1,0 +1,5 @@
+{
+  "default": "I'm a portfolio assistant built from scratch. I answer based on retrieved context about projects, case studies, and skills.",
+  "What is PortfolioOS?": "PortfolioOS is an AI-powered open-source portfolio platform with hybrid RAG, provider fallback, and full observability — built without LangChain.",
+  "Tell me about the RAG pipeline": "The RAG pipeline chunks content by markdown headings, embeds with Gemini text-embedding-004 (768 dims), and retrieves via hybrid pgvector cosine + Postgres full-text search merged with Reciprocal Rank Fusion."
+}

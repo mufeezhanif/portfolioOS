@@ -1,0 +1,3 @@
+{$DOMAIN:api.localhost} {
+    reverse_proxy api:8000
+}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} — {{ site_name }}{% endblock %}
+
+{% block main %}
+<p><a href="/#work">Back to work</a> · <a href="/">Home</a></p>
+<article>
+  <h1>{{ project.name }}</h1>
+  {% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
+  {% if project.stack %}<p>{{ project.stack | join(", ") }}</p>{% endif %}
+  <p>
+    {% if project.github_url %}<a href="{{ project.github_url }}">Source</a>{% endif %}
+    {% if project.demo_url %} · <a href="{{ project.demo_url }}">Demo</a>{% endif %}
+  </p>
+  {% if project.description_md %}
+  <h2>Overview</h2>
+  <pre>{{ project.description_md }}</pre>
+  {% endif %}
+  {% if case_study and case_study.markdown %}
+  <h2>Case study</h2>
+  <pre>{{ case_study.markdown }}</pre>
+  {% endif %}
+</article>
+{% endblock %}

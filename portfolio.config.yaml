@@ -1,0 +1,16 @@
+site_name: Mufeez Hanif
+domain: mufeezhanif.dev
+accent_color: "#087F8C"
+footer_badge: true
+footer_badge_url: https://github.com/mufeezhanif/portfolioos
+ai_fallback_chain:
+  - groq
+  - gemini
+  - anthropic
+ai_monthly_budget_usd: 10.0
+features:
+  discord: true
+  voice: true
+  stats_page: true
+  system_page: true
+  demo_mode: false

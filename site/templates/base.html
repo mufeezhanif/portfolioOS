@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    {% block meta %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <p><a href="/">{{ site_name }}</a></p>
+      <nav>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#career">Career</a></li>
+          <li><a href="/#stack">Stack</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>{% block main %}{% endblock %}</main>
+    <footer>
+      <p>&copy; {{ site_name }}</p>
+      {% if footer_badge %}
+      <p><a href="{{ footer_badge_url }}">Built with PortfolioOS</a></p>
+      {% endif %}
+    </footer>
+  </body>
+</html>

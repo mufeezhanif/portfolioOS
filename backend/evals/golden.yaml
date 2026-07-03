@@ -1,0 +1,12 @@
+- question: What is PortfolioOS?
+  expected_facts:
+    - AI-powered
+    - open-source
+    - RAG
+  source_doc: case_study
+- question: How does the RAG pipeline work?
+  expected_facts:
+    - chunk
+    - embed
+    - hybrid retrieval
+  source_doc: case_study

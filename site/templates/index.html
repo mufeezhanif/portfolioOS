@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% set hero = settings.get("hero", {}) %}
+{% set about = settings.get("about", {}) %}
+{% set social = settings.get("social", {}) %}
+{% set education = settings.get("education", {}) %}
+
+{% block title %}{{ hero.get("headline", site_name) }}{% endblock %}
+{% block meta %}
+<meta name="description" content="{{ hero.get('subheadline', '') }}" />
+{% endblock %}
+
+{% block main %}
+<section id="hero">
+  <h1>{{ hero.get("headline", site_name) }}</h1>
+  {% if education.get("degree") %}
+  <p>{{ education.get("degree") }} · {{ education.get("institution", "") }}</p>
+  {% endif %}
+  <p>{{ hero.get("subheadline", "") }}</p>
+  <p>
+    {% if settings.get("location") %}{{ settings.get("location") }} · {% endif %}
+    {{ settings.get("availability", "") }}
+  </p>
+  <p>
+    <a href="#work">{{ hero.get("cta_primary", "Work") }}</a>
+    ·
+    <a href="#contact">{{ hero.get("cta_secondary", "Contact") }}</a>
+    {% if settings.get("resume_url") %}
+    · <a href="{{ settings.resume_url }}">Resume</a>
+    {% endif %}
+    {% if settings.get("calendly_url") %}
+    · <a href="{{ settings.calendly_url }}">Book a call</a>
+    {% endif %}
+  </p>
+  {% if social.get("github") or social.get("linkedin") or social.get("email") %}
+  <p>
+    {% if social.get("github") %}<a href="{{ social.github }}">GitHub</a>{% endif %}
+    {% if social.get("linkedin") %} · <a href="{{ social.linkedin }}">LinkedIn</a>{% endif %}
+    {% if social.get("email") %} · <a href="mailto:{{ social.email }}">{{ social.email }}</a>{% endif %}
+  </p>
+  {% endif %}
+</section>
+
+<section id="about">
+  <h2>{{ about.get("heading", "About") }}</h2>
+  {% for paragraph in about.get("body", "").split("\n\n") %}
+  {% if paragraph.strip() %}
+  <p>{{ paragraph.strip() }}</p>
+  {% endif %}
+  {% endfor %}
+  {% if education %}
+  <h3>Education</h3>
+  <p>
+    {{ education.get("degree", "") }} — {{ education.get("institution", "") }}
+    {% if education.get("period") %} ({{ education.period }}){% endif %}
+    {% if education.get("gpa") %} · GPA {{ education.gpa }}{% endif %}
+  </p>
+  {% endif %}
+</section>
+
+<section id="work">
+  <h2>Work</h2>
+  {% if projects %}
+  <ul>
+    {% for project in projects %}
+    <li>
+      <h3><a href="/projects/{{ project.slug }}">{{ project.name }}</a></h3>
+      {% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
+      {% if project.stack %}
+      <p>{{ project.stack | join(", ") }}</p>
+      {% endif %}
+      {% if project.github_url %}<p><a href="{{ project.github_url }}">Source</a></p>{% endif %}
+      {% if project.demo_url %}<p><a href="{{ project.demo_url }}">Demo</a></p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No projects yet.</p>
+  {% endif %}
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  {% if services %}
+  <ul>
+    {% for service in services %}
+    <li>
+      <h3>{{ service.title }}</h3>
+      <pre>{{ service.description_md }}</pre>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No services listed.</p>
+  {% endif %}
+</section>
+
+<section id="career">
+  <h2>Career</h2>
+  {% if experiences %}
+  <h3>Experience</h3>
+  <ul>
+    {% for exp in experiences %}
+    <li>
+      <h4>{{ exp.role }} — {{ exp.org }}</h4>
+      <p>{{ exp.start_date }} – {{ exp.end_date or "Present" }}</p>
+      {% if exp.bullets %}
+      <ul>
+        {% for item in exp.bullets %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if achievements %}
+  <h3>Achievements</h3>
+  <ul>
+    {% for item in achievements %}
+    <li>
+      <strong>{{ item.title }}</strong>
+      {% if item.event %} — {{ item.event }}{% endif %}
+      {% if item.date %} ({{ item.date }}){% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section id="stack">
+  <h2>Stack</h2>
+  {% if skills %}
+  <ul>
+    {% for skill in skills %}
+    <li>
+      <strong>{{ skill.name }}</strong> — {{ skill.category }}
+      {% if skill.evidence %}
+      <ul>
+        {% for ev in skill.evidence %}
+        <li>{{ ev.ref_label or ev.ref_url or ev.evidence_type }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No skills listed.</p>
+  {% endif %}
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  {% if blog_posts %}
+  <ul>
+    {% for post in blog_posts %}
+    <li><a href="/blog/{{ post.slug }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="/blog">All posts</a></p>
+  {% else %}
+  <p>No posts yet.</p>
+  {% endif %}
+</section>
+
+{% if writing %}
+<section id="writing">
+  <h2>Writing</h2>
+  <ul>
+    {% for article in writing %}
+    <li>
+      <a href="{{ article.link }}">{{ article.title }}</a>
+      {% if article.excerpt %}<p>{{ article.excerpt }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section id="faq">
+  <h2>FAQ</h2>
+  {% if faqs %}
+  <dl>
+    {% for faq in faqs %}
+    <dt>{{ faq.question }}</dt>
+    <dd>{{ faq.answer }}</dd>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p>No FAQs yet.</p>
+  {% endif %}
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  {% if contact_sent %}
+  <p>Message sent. Thank you.</p>
+  {% endif %}
+  <form action="/contact" method="post">
+    <p>
+      <label>Name<br /><input type="text" name="name" required /></label>
+    </p>
+    <p>
+      <label>Email<br /><input type="email" name="email" required /></label>
+    </p>
+    <p>
+      <label>Message<br /><textarea name="message" rows="6" required></textarea></label>
+    </p>
+    <p>
+      <label>Budget (optional)<br /><input type="text" name="budget" /></label>
+    </p>
+    <p hidden aria-hidden="true">
+      <label>Website<br /><input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <p><button type="submit">Send</button></p>
+  </form>
+</section>
+{% endblock %}
