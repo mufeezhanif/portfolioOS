@@ -50,3 +50,4 @@ Build in order: `prompts/01-foundation.md` through `prompts/11-conversion-polish
 ├── docker-compose.yml # Caddy + API for droplet deploy
 └── prompts/           # Phased build prompts
 ```
+
